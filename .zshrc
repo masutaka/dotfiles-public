@@ -189,9 +189,6 @@ if [ "$OS_KIND" = Darwin ]; then
   export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
 
   function my-brew-upgrade () {
-    echo "brew updating..."
-
-    brew update
     outdated=$(brew outdated)
 
     if [ -n "$outdated" ]; then
