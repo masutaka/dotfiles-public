@@ -34,6 +34,7 @@ require 'tmpdir'
 require_relative 'bash_command'
 
 LINT_ERROR = 1
+MAX_FILE_SIZE = 1024 * 1024
 
 # texts は [ラベル, 文章] の配列。指摘があればラベルごとの textlint の出力を、
 # なければ nil を返す。npx の起動が重いので、一時ファイルに書いて 1 回で検査する。
@@ -74,6 +75,40 @@ def written_texts(payload)
   [[path, text.to_s]]
 end
 
+def realpath(path)
+  File.realpath(path)
+rescue SystemCallError
+  nil
+end
+
+def inside?(path, *dirs)
+  path = realpath(path)
+  path && dirs.filter_map { |d| realpath(d) }.any? { |d| path == d || path.start_with?("#{d}/") }
+end
+
+# フックは許可の確認より前に動くので、deny ルールで守られた場所や巨大な
+# ファイルを読まないよう、読む場所と大きさを絞る。
+def readable?(path, *dirs)
+  File.file?(path) && File.size(path) <= MAX_FILE_SIZE && inside?(path, *dirs)
+end
+
+# cwd のリポジトリでは Claude Code 自身が起動時に git を実行している。それ以外の
+# リポジトリでは .git/config の core.fsmonitor や filter で、許可の確認より前に
+# 任意のコマンドが動きうる。-c で個別に無効にしても filter はドライバ名ごとの
+# 設定なので塞ぎきれない。
+def trusted_git_dir?(dir, cwd)
+  dir = realpath(dir)
+  cwd = realpath(cwd)
+  return false unless dir && cwd && inside?(dir, cwd)
+
+  until dir == cwd
+    return false if File.exist?(File.join(dir, '.git'))
+
+    dir = File.dirname(dir)
+  end
+  true
+end
+
 def option_value(segment, *names)
   segment.each_with_index do |token, i|
     return segment[i + 1] if names.include?(token)
@@ -94,7 +129,7 @@ def subcommand(segment, command)
   rest.first
 end
 
-def gh_texts(command, segment, dir)
+def gh_texts(command, segment, dir, cwd)
   return [] unless %w[pr issue].include?(segment[1]) && %w[create edit comment review].include?(segment[2])
 
   texts = []
@@ -105,7 +140,7 @@ def gh_texts(command, segment, dir)
 
   path = File.expand_path(file, dir)
   if File.file?(path)
-    texts << [path, File.read(path)]
+    texts << [path, File.read(path)] if readable?(path, cwd, '/tmp', Dir.tmpdir)
   else
     BashCommand.heredoc_bodies(command).each { |b| texts << ["#{file}（ヒアドキュメント）", b] }
   end
@@ -127,7 +162,7 @@ def git_commit_texts(segments, dir)
     if add_segment
       paths = add_segment.drop(2).reject { |t| t.start_with?('-') }
       untracked = git(dir, 'ls-files', '--others', '--exclude-standard', '-z', '--', *paths)
-                  .split("\0").select { |f| f.end_with?('.md') }
+                  .split("\0").select { |f| f.end_with?('.md') && readable?(File.join(dir, f), dir) }
       added_lines(git(dir, 'diff', 'HEAD', '-U0', '--', '*.md')) +
         untracked.map { |f| File.read(File.join(dir, f)) }.join
     else
@@ -141,16 +176,18 @@ def bash_texts(payload)
   return [] unless command.match?(/\bgh\s+(pr|issue)\b|\bgit\b.*\bcommit\b/m)
 
   segments = BashCommand.each_command(BashCommand.tokenize(command))
-  dir = payload['cwd'] || Dir.pwd
+  cwd = payload['cwd'] || Dir.pwd
+  dir = cwd
   segments.flat_map do |segment|
     if segment.first == 'cd' && segment[1]
       dir = File.expand_path(segment[1], dir)
       []
     elsif segment.first == 'gh'
-      gh_texts(command, segment, dir)
+      gh_texts(command, segment, dir, cwd)
     elsif subcommand(segment, 'git') == 'commit'
       git_dir = option_value(segment, '-C')
-      git_commit_texts(segments, git_dir ? File.expand_path(git_dir, dir) : dir)
+      git_dir = git_dir ? File.expand_path(git_dir, dir) : dir
+      trusted_git_dir?(git_dir, cwd) ? git_commit_texts(segments, git_dir) : []
     else
       []
     end
