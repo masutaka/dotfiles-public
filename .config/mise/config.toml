@@ -1,6 +1,7 @@
 [settings]
 activate_shims = false
 auto_update = true
+minimum_release_age = "7d"
 
 [settings.status]
 show_env = true
