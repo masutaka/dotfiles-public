@@ -61,6 +61,11 @@
 - GitHub URL を渡された場合は URL からオーナー・リポジトリ・番号をパースし、`--repo` オプションで指定すること
 - ghro で issue/PR を参照する際は `--json` で必要なフィールドを指定すること（素の `view` は Projects 権限エラーになる）
 
+### X (Twitter)
+
+- X のポストは `curl -sL "https://publish.x.com/oembed?omit_script=1&url=<ポストの URL>"` で取得すること
+    - 本文が `…` で切れている場合は、ポストの URL を直接 curl して HTML の `<h1>` から全文を取り出すこと（`og:description` は長文だと切れる）
+
 ### 何をどこに書くか
 
 - 読む人が判断に使う情報だけを書くこと
