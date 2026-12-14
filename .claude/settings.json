@@ -72,18 +72,6 @@
         ]
       }
     ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/scripts/textlint-hook.rb",
-            "timeout": 120
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "Bash",
@@ -91,15 +79,6 @@
           {
             "type": "command",
             "command": "~/.claude/scripts/open-github-url.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/scripts/textlint-hook.rb"
           }
         ]
       },
@@ -133,7 +112,7 @@
   "enabledPlugins": {
     "crit@crit": true,
     "security-guidance@claude-plugins-official": true,
-    "natural-japanese@natural-japanese": true
+    "yomiyasu@yomiyasu": true
   },
   "extraKnownMarketplaces": {
     "crit": {
@@ -142,10 +121,10 @@
         "repo": "tomasz-tomczyk/crit"
       }
     },
-    "natural-japanese": {
+    "yomiyasu": {
       "source": {
         "source": "github",
-        "repo": "coji/natural-japanese"
+        "repo": "nanaism/yomiyasu"
       }
     }
   },
