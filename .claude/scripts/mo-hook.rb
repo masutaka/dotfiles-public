@@ -16,50 +16,9 @@
 # usage: PostToolUse フックから標準入力経由で呼ばれる
 
 require 'json'
-require 'shellwords'
+require_relative 'bash_command'
 
-HEREDOC = /<<-?\s*['"]?(\w+)/
-SEPARATORS = [';', '|', '||', '&&', '&'].freeze
 REDIRECT = /\A>>?(.*)\z/
-
-# heredoc の本文を落とす。本文に書かれたコマンド例や引用符で、無関係な
-# ファイルを拾ったりトークン化が壊れたりするのを防ぐ。
-def without_heredoc_bodies(command)
-  kept = []
-  delimiter = nil
-
-  command.each_line(chomp: true) do |line|
-    if delimiter
-      delimiter = nil if line.strip == delimiter
-    else
-      kept << line
-      delimiter = line[HEREDOC, 1]
-    end
-  end
-
-  kept.join("\n")
-end
-
-# Shellwords は改行を単なる空白として扱うため、コマンドの境界が消える。
-# 行継続を繋いだうえで、残る改行を区切りに置き換えておく。
-def normalize(command)
-  without_heredoc_bodies(command)
-    .gsub(/\\\n/, ' ')
-    .gsub("\n", ' ; ')
-end
-
-def tokenize(command)
-  Shellwords.split(normalize(command))
-rescue ArgumentError
-  []
-end
-
-# ; や | で区切られたコマンド単位に分ける。
-def each_command(tokens)
-  tokens.chunk { |token| SEPARATORS.include?(token) }
-        .reject { |separator, _| separator }
-        .map { |_, segment| segment }
-end
 
 # リダイレクト先。`> a.md` と `>a.md` の両方の書き方を拾う。
 def redirect_targets(tokens)
@@ -83,7 +42,7 @@ end
 # `cat > a.md; ...` のように演算子が空白なしで続くと Shellwords が 1 トークンに
 # まとめるため、末尾の演算子を落とす。
 def written_paths(command)
-  each_command(tokenize(command)).flat_map do |tokens|
+  BashCommand.each_command(BashCommand.tokenize(command)).flat_map do |tokens|
     redirect_targets(tokens) + write_command_targets(tokens)
   end.compact.map { |path| path.sub(/[;&|]+\z/, '') }
 end
