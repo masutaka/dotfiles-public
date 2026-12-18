@@ -7,6 +7,12 @@ minimum_release_age = "7d"
 show_env = true
 show_tools = true
 
+[tools.aws-cli]
+version = "latest"
+
+[tools."aqua:aws/session-manager-plugin"]
+version = "latest"
+
 [tools.go]
 version = "latest"
 postinstall = "xargs -r -n1 go install < $HOME/.config/mise/default-go-packages"
