@@ -16,7 +16,6 @@
       "Bash(bundle info:*)",
       "Bash(crit --session *)",
       "Bash(crit comment *)",
-      "Bash(find:*)",
       "Bash(gh issue list *)",
       "Bash(gh pr checks:*)",
       "Bash(gh pr diff:*)",
@@ -28,13 +27,13 @@
       "Bash(git log:*)",
       "Bash(grep:*)",
       "Bash(jq:*)",
-      "Bash(mkdir:*)",
-      "Bash(rg:*)",
-      "Read(.env.example)",
-      "mcp__context7__query-docs",
-      "mcp__context7__resolve-library-id"
+      "Bash(mkdir:*)"
     ],
     "deny": [
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
       "Bash(rm -rf .git)",
       "Bash(rm -rf /)",
       "Bash(rm -rf /*)",
@@ -45,10 +44,17 @@
       "Bash(terraform import:*)",
       "Edit(.env*)",
       "Read(.env)",
-      "Read(.envrc)"
+      "Read(.envrc)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.ssh/**)"
     ],
     "ask": [
       "Bash(curl:*)",
+      "Bash(gh api *merge*)",
+      "Bash(gh pr merge *)",
       "Bash(gh stack push:*)",
       "Bash(gh stack rebase:*)",
       "Bash(gh stack sync:*)",
@@ -58,6 +64,12 @@
       "Bash(scp:*)",
       "Bash(ssh:*)",
       "Bash(wget:*)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: the masutaka account on GitHub and every repo under it"
     ]
   },
   "enableAllProjectMcpServers": false,
