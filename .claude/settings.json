@@ -33,6 +33,7 @@
       "Bash(git * --hard*)",
       "Bash(git checkout -- *)",
       "Bash(git clean *)",
+      "Bash(git restore *)",
       "Bash(git stash drop *)",
       "Bash(rm -rf .git)",
       "Bash(rm -rf /)",
@@ -44,6 +45,7 @@
       "Bash(terraform import:*)",
       "Edit(.env*)",
       "Read(.env)",
+      "Read(.env.*)",
       "Read(.envrc)",
       "Read(~/.aws/**)",
       "Read(~/.config/gh/hosts.yml)",
@@ -64,12 +66,6 @@
       "Bash(scp:*)",
       "Bash(ssh:*)",
       "Bash(wget:*)"
-    ]
-  },
-  "autoMode": {
-    "environment": [
-      "$defaults",
-      "Source control: the masutaka account on GitHub and every repo under it"
     ]
   },
   "enableAllProjectMcpServers": false,
@@ -109,6 +105,10 @@
       {
         "matcher": "Write|Edit",
         "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/whitespace-hook.rb"
+          },
           {
             "type": "command",
             "command": "~/.claude/scripts/textlint-hook.rb"
