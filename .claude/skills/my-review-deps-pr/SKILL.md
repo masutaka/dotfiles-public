@@ -45,7 +45,7 @@ ghro コマンド例:
 
 - メタ情報: `ghro pr view <PR番号> --repo owner/repo --json number,title,author,body,headRefName,labels,additions,deletions,files`
 - 差分本体: `ghro pr diff <PR番号> --repo owner/repo`
-- CI 状況: `gh pr checks <PR番号> --repo owner/repo`
+- CI 状況: `gh pr checks <PR番号> --repo owner/repo`（ghro では参照できないため gh を使う）
 - Dependabot alert 一覧: `ghro api 'repos/<owner>/<repo>/dependabot/alerts?state=open&per_page=100' --paginate --jq '.[] | {number, package: .dependency.package.name, manifest: .dependency.manifest_path, ghsa: .security_advisory.ghsa_id, cve: .security_advisory.cve_id, severity: .security_advisory.severity, range: .security_vulnerability.vulnerable_version_range, first_patched: .security_vulnerability.first_patched_version.identifier}'`（デフォルトは全 state・1 ページ 30 件で取りこぼすので、open に絞ってページングする。open な alert が 0 件なら何も出力されない。取得失敗とは終了コードで見分ける）
 
 不明な点は推測せず「未確認」と記載する。

@@ -35,7 +35,7 @@ description: git の変更内容から Semantic Commit Messages 形式のコミ�
 
 - Subject（1 行目）: 変更の Why を 50 文字以内を目安に要約する
 - Body（任意）: 原則は Subject 1 行のみとし、Body は付けない。Subject だけで Why が伝わらない場合に限り、空行を挟んで詳細を書く
-- 日本語の場合：「〜する」「〜を追加」「〜を修正」など動詞終わりで統一
+- 日本語の場合：Subject は「〜を追加する」「〜を修正する」のように動詞で終える
 - 英語の場合：命令形（imperative mood）で記述（例: "Add feature", "Fix bug"）
 
 ### Why が diff から推測しきれない場合
