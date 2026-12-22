@@ -471,7 +471,6 @@ alias cdg="cd \$(git rev-parse --show-toplevel)"
 alias d=docker
 alias g=git
 alias hall="history -E -i 1"
-alias x=codex
 
 # Local Variables:
 # tab-width: 8
