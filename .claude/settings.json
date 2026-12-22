@@ -47,11 +47,13 @@
       "Read(.env)",
       "Read(.env.*)",
       "Read(.envrc)",
-      "Read(~/.aws/**)",
+      "Read(~/.aws/cli/**)",
+      "Read(~/.aws/credentials*)",
+      "Read(~/.aws/login/**)",
+      "Read(~/.aws/sso/**)",
       "Read(~/.config/gh/hosts.yml)",
       "Read(~/.docker/config.json)",
-      "Read(~/.gnupg/**)",
-      "Read(~/.ssh/**)"
+      "Read(~/.gnupg/**)"
     ],
     "ask": [
       "Bash(curl:*)",
