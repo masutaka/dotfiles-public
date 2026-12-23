@@ -470,6 +470,7 @@ alias c=claude
 alias cdg="cd \$(git rev-parse --show-toplevel)"
 alias d=docker
 alias g=git
+alias git="LC_MESSAGES=C git"
 alias hall="history -E -i 1"
 
 # Local Variables:
