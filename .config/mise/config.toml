@@ -7,6 +7,9 @@ minimum_release_age = "7d"
 show_env = true
 show_tools = true
 
+[tools.arbitre]
+version = "latest"
+
 [tools.aws-cli]
 version = "latest"
 
