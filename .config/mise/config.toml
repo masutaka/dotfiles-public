@@ -28,5 +28,8 @@ postinstall = "xargs -r -n1 npm install -g < $HOME/.config/mise/default-npm-pack
 version = "latest"
 postinstall = "xargs -r -n1 gem install < $HOME/.config/mise/default-gems"
 
+[tools.shellcheck]
+version = "latest"
+
 [tools.uv]
 version = "latest"
