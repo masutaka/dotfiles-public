@@ -1404,6 +1404,9 @@ When `github-expand-link-format' is 'url:
 		     (if arg "http://localhost:1313/%s/" "https://masutaka.net/%s/")
 		     match-string)))))
 
+;; C-c C-c o (markdown-open)
+(setq markdown-open-command "mo")
+
 (with-eval-after-load 'markdown-mode
   (define-key markdown-mode-map (kbd "C-c C-m") 'browse-url-at-point)
   (define-key markdown-mode-map (kbd "C-c C-o") 'open-hugo)
