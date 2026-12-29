@@ -147,20 +147,13 @@
   },
   "enabledPlugins": {
     "crit@crit": true,
-    "security-guidance@claude-plugins-official": true,
-    "yomiyasu@yomiyasu": true
+    "security-guidance@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "crit": {
       "source": {
         "source": "github",
         "repo": "tomasz-tomczyk/crit"
-      }
-    },
-    "yomiyasu": {
-      "source": {
-        "source": "github",
-        "repo": "nanaism/yomiyasu"
       }
     }
   },
