@@ -485,7 +485,7 @@ DO NOT SET VALUE MANUALLY.")
 (defun my-helm-bookmark ()
   "Search Raindrop items and GitHub repos using `helm'."
   (interactive)
-  (helm :sources `(,(helm-raindrop-sources)
+  (helm :sources `(,@(helm-raindrop-sources)
 		   hgs/helm-c-source-stars
 		   hgs/helm-c-source-repos)
 	:prompt "Find Bookmark: "))
