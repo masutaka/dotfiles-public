@@ -469,7 +469,7 @@ DO NOT SET VALUE MANUALLY.")
 ;;; helm-raindrop.el
 
 (setq helm-raindrop-access-token (my-secret-load "helm-raindrop-access-token"))
-(setq helm-raindrop-collection-ids '("58775180" "-1" "72121899"))
+(setq helm-raindrop-collections '(("ブクマ" . "58775180") ("未整理" . "-1") ("Fight" . "72121899")))
 (setq helm-raindrop-debug-mode 'info)
 (helm-raindrop-initialize)
 
@@ -485,7 +485,7 @@ DO NOT SET VALUE MANUALLY.")
 (defun my-helm-bookmark ()
   "Search Raindrop items and GitHub repos using `helm'."
   (interactive)
-  (helm :sources '(helm-raindrop-source
+  (helm :sources `(,(helm-raindrop-sources)
 		   hgs/helm-c-source-stars
 		   hgs/helm-c-source-repos)
 	:prompt "Find Bookmark: "))
